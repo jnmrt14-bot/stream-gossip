@@ -100,6 +100,6 @@ Clip Agent is built to clip footage you have permission to use: your own streams
 
 ## About
 
-Built by **Juan Moreta**. [One line on what you're looking for, e.g. "Looking for software engineering roles in AI and media tooling."]
+Built by **Juan Moreta**.
 
 [LinkedIn](https://www.linkedin.com/in/juanmoreta/) · [Email](mailto:jnmrt14@gmail.com)
