@@ -1,0 +1,28 @@
+# Clip Agent - Python packages (installed inside the Docker image by clipper/Dockerfile).
+# Everything else the app uses is the Python 3.12 standard library.
+#
+# Outside Docker:  pip install -r clipper/requirements.txt   (plus the system tools listed below)
+
+faster-whisper==1.2.1     # on-PC transcription (fallback when no GROQ_API_KEY is set)
+numpy>=1.26,<3            # audio loudness analysis for moment scoring
+yt-dlp[default]           # finds YouTube/Twitch streams and downloads links; deliberately NOT pinned:
+                          # YouTube changes often, and .\clip.cmd -Update pulls the newest release
+tzdata                    # time-zone data for posting hours (the slim image ships without it)
+
+# --- System tools (not pip packages; the Dockerfile installs them) ---
+#   Python      3.12
+#   FFmpeg      5 or newer, with libass and libx264 (recording, rendering, captions)
+#   Deno        2.x  (yt-dlp needs it to solve YouTube's JavaScript challenges)
+#   Fonts       DejaVu Sans (fonts-dejavu-core) for titles and captions
+#
+# --- To run it on Windows ---
+#   Docker Desktop (WSL 2 backend), PowerShell 5+, ~3 Mbps download per recorded stream
+#   Disk: ~1.5 GB per stream-hour of raw footage (auto-deleted after "keep footage"), ~40 MB per clip
+#
+# --- Accounts / keys (in .env, see .env.example) ---
+#   GROQ_API_KEY        fast cloud transcription (optional; falls back to this PC)
+#   ANTHROPIC_API_KEY   AI director, research and clip edits (or OPENAI_API_KEY for the director only)
+#   data\youtube_cookies.txt, data\twitch_cookies.txt   optional signed-in viewer cookies
+#
+# --- Tests ---
+#   No extra packages:  .\clip.cmd -Test   (python -m unittest discover -s tests; needs FFmpeg)

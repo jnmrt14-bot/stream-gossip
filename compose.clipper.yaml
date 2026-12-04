@@ -1,0 +1,41 @@
+# Clip Agent v2 - campaign clipper. Runs on its own; does not start or touch the old services.
+#   docker compose -f compose.clipper.yaml build
+#   docker compose -f compose.clipper.yaml run --rm clipper make --campaign ID --input /data/campaign_sources/video.mp4
+# Dashboard: .\scripts\clip.ps1 -Dashboard  ->  http://127.0.0.1:8770
+# Easier: .\scripts\clip.ps1 (see clipper\README.md)
+name: clip-agent-v2
+services:
+  clipper:
+    build: ./clipper
+    image: clip-agent-clipper:latest
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      CLIPPER_DATA: /data
+      CLIPPER_MODEL_DIR: /data/models
+      CLIPPER_WHISPER_MODEL: ${CLIPPER_WHISPER_MODEL:-small}
+      CLIPPER_THREADS: ${CLIPPER_THREADS:-8}
+    volumes:
+      - ./data:/data
+      - ./clipper:/app:ro
+
+  dashboard:
+    image: clip-agent-clipper:latest
+    command: ["serve", "--host", "0.0.0.0", "--port", "8770"]
+    init: true          # reaps the recorder/yt-dlp processes started by live watches
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      CLIPPER_DATA: /data
+      CLIPPER_DATA_LABEL: .\data
+      CLIPPER_MODEL_DIR: /data/models
+      CLIPPER_WHISPER_MODEL: ${CLIPPER_WHISPER_MODEL:-small}
+      CLIPPER_THREADS: ${CLIPPER_THREADS:-8}
+    ports:
+      - "127.0.0.1:8770:8770"
+    volumes:
+      - ./data:/data
+      - ./clipper:/app:ro
+    restart: unless-stopped

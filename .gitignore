@@ -1,0 +1,52 @@
+# secrets
+.env
+.env.*
+!.env.example
+*cookies*.txt
+
+# everything the app records and renders
+data/*
+!data/.gitkeep
+
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+
+# old stack kept for reference, and leftovers
+legacy/
+_to_delete/
+
+# cookies and tokens in any format, wherever they end up
+*cookies*
+*.cookies
+tokens.json
+*token*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# footage and audio outside data/ (data/ is already ignored)
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.flv
+*.ts
+*.m4a
+*.mp3
+*.wav
+*.flac
+
+# logs and local tool/OS files
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# personal notes for Claude Code (kept on this computer only)
+CLAUDE.md
