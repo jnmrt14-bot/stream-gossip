@@ -61,7 +61,7 @@ flowchart LR
 | Media | FFmpeg, yt-dlp |
 | Infrastructure | Docker Compose, PowerShell launcher |
 | Interface | Local web dashboard (9 pages) |
-| Quality | 70 automated tests |
+| Quality | 183 automated tests |
 
 ## Getting started
 
